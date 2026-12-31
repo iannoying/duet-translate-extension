@@ -1,5 +1,12 @@
 # @read-frog/extension
 
+## 1.59.0
+
+### Minor Changes
+
+- 46113c6: feat(models): add Gemini Helium to built-in AI on Max, and to the Google Gemini provider for your own API key
+- b17972a: feat(models): replace Gemini 4 Argon with Gemini 4 Neon in built-in AI on Max; settings that used Argon move to Neon
+
 ## 1.58.0
 
 ### Minor Changes
