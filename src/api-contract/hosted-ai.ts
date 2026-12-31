@@ -70,7 +70,7 @@ export const HOSTED_AI_MODELS = [
   },
   { id: "gpt-6-sol", name: "GPT-6 Sol", vendor: "OpenAI", plan: "ultra", credits: 18 },
   { id: "gpt-6-astra", name: "GPT-6 Astra", vendor: "OpenAI", plan: "ultra", credits: 90 },
-  { id: "gemini-4-argon", name: "Gemini 4 Argon", vendor: "Google", plan: "ultra", credits: 18 },
+  { id: "gemini-4-neon", name: "Gemini 4 Neon", vendor: "Google", plan: "ultra", credits: 27 },
   { id: "gemini-helium", name: "Gemini Helium", vendor: "Google", plan: "ultra", credits: 14 },
   {
     id: "deepseek-v4-pro",
@@ -92,6 +92,22 @@ export const HostedAiModelIdSchema = z.enum(
   ],
 )
 export type HostedAiModelId = z.infer<typeof HostedAiModelIdSchema>
+
+/**
+ * Models no longer offered, and the one that runs in their place, so a client
+ * that still names the old model keeps working.
+ */
+export const RETIRED_HOSTED_AI_MODELS = {
+  "gemini-4-argon": "gemini-4-neon",
+} as const satisfies Record<string, HostedAiModelId>
+export type RetiredHostedAiModelId = keyof typeof RETIRED_HOSTED_AI_MODELS
+
+// What a request may name: a current model, or a retired one.
+export const HostedAiRequestModelIdSchema = z.enum([
+  ...HostedAiModelIdSchema.options,
+  ...(Object.keys(RETIRED_HOSTED_AI_MODELS) as RetiredHostedAiModelId[]),
+])
+export type HostedAiRequestModelId = z.infer<typeof HostedAiRequestModelIdSchema>
 
 // The model each legacy tier stands for, for clients that send only `modelTier`.
 export const HOSTED_AI_TIER_MODELS = {
@@ -183,7 +199,7 @@ const generationInput = {
   temperature: z.number().min(0).max(2).optional(),
   modelTier: HostedAiModelTierSchema.default("normal"),
   // The model to run; wins over `modelTier` when given.
-  model: HostedAiModelIdSchema.optional(),
+  model: HostedAiRequestModelIdSchema.optional(),
   // Lets the backend recognize a retried request.
   requestId: z.uuid().optional(),
 }

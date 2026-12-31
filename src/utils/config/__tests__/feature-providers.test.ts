@@ -99,7 +99,7 @@ describe("feature providers", () => {
         "duet-ai-claude-opus-5-5",
         "duet-ai-gpt-6-sol",
         "duet-ai-gpt-6-astra",
-        "duet-ai-gemini-4-argon",
+        "duet-ai-gemini-4-neon",
         "duet-ai-gemini-helium",
         "duet-ai-deepseek-v4-pro",
         "duet-ai-glm-5.3",
