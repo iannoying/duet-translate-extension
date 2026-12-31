@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { TRUST_BUCKETS } from "./config.js"
 import { computeContributorScore, getTrustBucket } from "./score-author.js"
 
@@ -28,6 +28,15 @@ describe("getTrustBucket", () => {
 })
 
 describe("computeContributorScore", () => {
+  // Account age is scored against today, so pin it.
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date("2026-06-01T00:00:00Z") })
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it("does not grant any direct trust exemption to repo admins", () => {
     const score = computeContributorScore({
       ...createBaseInput(),
