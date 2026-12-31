@@ -71,6 +71,7 @@ export const HOSTED_AI_MODELS = [
   { id: "gpt-6-sol", name: "GPT-6 Sol", vendor: "OpenAI", plan: "ultra", credits: 18 },
   { id: "gpt-6-astra", name: "GPT-6 Astra", vendor: "OpenAI", plan: "ultra", credits: 90 },
   { id: "gemini-4-argon", name: "Gemini 4 Argon", vendor: "Google", plan: "ultra", credits: 18 },
+  { id: "gemini-helium", name: "Gemini Helium", vendor: "Google", plan: "ultra", credits: 14 },
   {
     id: "deepseek-v4-pro",
     name: "DeepSeek V4 Pro",

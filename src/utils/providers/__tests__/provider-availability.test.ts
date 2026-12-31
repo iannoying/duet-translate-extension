@@ -114,7 +114,7 @@ describe("getUsableProviderIdsForCapability", () => {
     expect(getUsableProviderIdsForCapability("pageTranslation", [], undefined)).toEqual([
       ...BUILT_IN_AI_PROVIDER_IDS,
     ])
-    expect(BUILT_IN_AI_PROVIDER_IDS).toHaveLength(12)
+    expect(BUILT_IN_AI_PROVIDER_IDS).toHaveLength(13)
   })
 })
 

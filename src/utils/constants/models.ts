@@ -78,6 +78,7 @@ export const LLM_PROVIDER_MODELS = {
   deepseek: ["deepseek-v4-flash", "deepseek-v4-pro", "deepseek-chat", "deepseek-reasoner"],
   google: [
     "gemini-3.5-flash-lite",
+    "gemini-helium",
     "gemini-3.8-flash",
     "gemini-3.7-flash",
     "gemini-3.1-flash-lite",
@@ -593,6 +594,11 @@ export const LLM_MODEL_OPTIONS: Array<{
   },
   {
     pattern: /^gemini-3(?:\.\d+)?-.*?(?:-preview(?:-customtools)?)?$/i,
+    options: { thinkingConfig: { thinkingLevel: "minimal", includeThoughts: false } },
+  },
+  {
+    // https://aistudio.google.com/docs/whats-new-gemini-helium
+    pattern: /^gemini-helium$/i,
     options: { thinkingConfig: { thinkingLevel: "minimal", includeThoughts: false } },
   },
   {

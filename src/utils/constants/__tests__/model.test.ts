@@ -75,6 +75,12 @@ describe("getProviderOptions", () => {
         includeThoughts: false,
       })
 
+      const heliumOptions = getProviderOptions("gemini-helium", "google")
+      expect(heliumOptions.google?.thinkingConfig).toMatchObject({
+        thinkingLevel: "minimal",
+        includeThoughts: false,
+      })
+
       const thinkingLevelFlashLatestOptions = getProviderOptions("gemini-flash-latest", "google")
       expect(thinkingLevelFlashLatestOptions.google?.thinkingConfig).toMatchObject({
         thinkingLevel: "low",
